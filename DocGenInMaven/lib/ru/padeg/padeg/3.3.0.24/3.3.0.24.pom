@@ -1,0 +1,6 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>ru.padeg</groupId>
+    <artifactId>padeg</artifactId>
+    <version>3.3.0.24</version>
+</project>
