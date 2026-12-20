@@ -44,6 +44,7 @@ class ActHandler implements HttpHandler {
     @Override
     public void handle(HttpExchange exchange) throws IOException {
         try {
+            parseRequestData(exchange);
             InputStream templatePath = getClass().getClassLoader().getResourceAsStream("autoDocs.xml");
             byte[] mav = templatePath.readAllBytes();
             templatePath.close();
@@ -70,7 +71,7 @@ class ActHandler implements HttpHandler {
     private void sendResponseFile(HttpExchange exchange) throws IOException {
         try {
             byte[] fullDocs = content.getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/xml; charset=UTF-8");
+             exchange.getResponseHeaders().set("Content-Type", "text/xml; charset=UTF-8");
             exchange.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"ActIssuance.doc\"");
             exchange.sendResponseHeaders(200, fullDocs.length);
             exchange.getResponseBody().write(fullDocs);
